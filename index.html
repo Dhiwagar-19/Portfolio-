@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dhiwagar A — UI/UX Designer Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Cabinet+Grotesk:wght@300;400;500;700;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0A0A0A;
+    --bg2: #111111;
+    --bg3: #161616;
+    --accent: #FF5C28;
+    --accent2: #FFB800;
+    --white: #F5F2EE;
+    --gray: #888;
+    --border: rgba(255,255,255,0.08);
+    --card: #141414;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: fixed; z-index: 9999;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.2s, height 0.2s;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(255,92,40,0.5);
+    border-radius: 50%;
+    position: fixed; z-index: 9998;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    transition: all 0.15s ease;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10,10,10,0.9);
+    backdrop-filter: blur(20px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 60px; height: 64px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* DA LOGO — Designer monogram */
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .logo-mark {
+    width: 40px; height: 40px;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .logo-mark svg { width: 40px; height: 40px; }
+  .logo-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem; letter-spacing: 0.12em;
+    color: var(--white);
+    line-height: 1;
+  }
+  .logo-text small {
+    display: block; font-family: 'DM Mono', monospace;
+    font-size: 0.55rem; letter-spacing: 0.2em;
+    color: var(--accent); font-weight: 400;
+    text-transform: uppercase;
+  }
+
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a {
+    color: rgba(245,242,238,0.5);
+    text-decoration: none; font-size: 0.78rem;
+    letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500;
+    transition: color 0.2s;
+    font-family: 'DM Mono', monospace;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--bg);
+    display: grid; grid-template-columns: 1fr 480px;
+    align-items: center; padding: 120px 80px 80px;
+    position: relative; overflow: hidden;
+    gap: 60px;
+  }
+
+  /* Grid lines background */
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,92,40,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,92,40,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,92,40,0.08);
+    border: 1px solid rgba(255,92,40,0.25);
+    padding: 6px 14px; margin-bottom: 28px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent);
+  }
+  .hero-badge span { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; display: block; animation: pulse 2s infinite; }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.7); }
+  }
+
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 7vw, 7rem);
+    color: var(--white);
+    line-height: 0.95; margin-bottom: 8px;
+    letter-spacing: 0.02em;
+  }
+  .hero-name .highlight {
+    color: var(--accent);
+    display: inline-block;
+    position: relative;
+  }
+
+  .hero-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem; color: var(--gray);
+    letter-spacing: 0.15em; text-transform: uppercase;
+    font-weight: 400; margin-bottom: 32px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-title::before {
+    content: ''; display: block; width: 28px; height: 1px; background: var(--accent);
+  }
+
+  /* 80+ DESIGNS HIGHLIGHT BADGE */
+  .designs-highlight {
+    display: inline-flex; align-items: center; gap: 14px;
+    background: linear-gradient(135deg, var(--accent) 0%, #ff8c5a 100%);
+    padding: 16px 24px; margin-bottom: 32px;
+    position: relative; overflow: hidden;
+  }
+  .designs-highlight::after {
+    content: '';
+    position: absolute; top: 0; left: -100%;
+    width: 60%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+    animation: shimmer 2.5s infinite;
+  }
+  @keyframes shimmer {
+    to { left: 200%; }
+  }
+  .designs-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem; color: var(--bg); line-height: 1;
+  }
+  .designs-text {
+    line-height: 1.3;
+  }
+  .designs-text strong {
+    display: block; font-size: 0.85rem; font-weight: 700; color: var(--bg);
+    text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .designs-text small {
+    font-size: 0.72rem; color: rgba(10,10,10,0.65); font-family: 'DM Mono', monospace;
+  }
+
+  .hero-bio {
+    font-size: 1rem; color: rgba(245,242,238,0.65);
+    line-height: 1.8; max-width: 500px; margin-bottom: 40px;
+  }
+  .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  .btn-primary {
+    padding: 14px 32px;
+    background: var(--accent); color: var(--white);
+    font-weight: 600; font-size: 0.8rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    border: none; cursor: none; text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+    display: inline-block; font-family: 'DM Mono', monospace;
+    position: relative; overflow: hidden;
+  }
+  .btn-primary:hover { background: #ff7a52; transform: translateY(-2px); }
+
+  .btn-outline {
+    padding: 14px 32px;
+    background: transparent; color: var(--white);
+    font-weight: 500; font-size: 0.8rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    border: 1px solid rgba(245,242,238,0.2);
+    cursor: none; text-decoration: none;
+    transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    display: inline-block; font-family: 'DM Mono', monospace;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  /* HERO VISUAL — Profile card with man illustration */
+  .hero-visual {
+    display: flex; justify-content: center; align-items: center;
+    position: relative; z-index: 2;
+    animation: fadeUp 0.9s 0.2s ease both;
+  }
+
+  .profile-card {
+    width: 380px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .profile-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+
+  .profile-photo-wrap {
+    width: 100%;
+    height: 300px;
+    background: linear-gradient(160deg, #1a1a1a 0%, #0f0f0f 100%);
+    display: flex; align-items: flex-end; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+
+  /* Decorative background in photo area */
+  .profile-photo-wrap::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(255,92,40,0.15) 0%, transparent 60%);
+  }
+
+  /* MAN AVATAR SVG */
+  .man-avatar {
+    width: 220px; height: 280px;
+    position: relative; z-index: 2;
+  }
+
+  .profile-info {
+    padding: 24px 28px;
+    border-top: 1px solid var(--border);
+  }
+  .profile-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem; font-weight: 800; color: var(--white); margin-bottom: 4px;
+  }
+  .profile-role {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; color: var(--accent); letter-spacing: 0.15em;
+    text-transform: uppercase; margin-bottom: 20px;
+  }
+  .profile-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+    background: var(--border);
+  }
+  .pstat {
+    background: var(--card); padding: 12px 8px; text-align: center;
+  }
+  .pstat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem; color: var(--accent2); line-height: 1; margin-bottom: 2px;
+  }
+  .pstat-label {
+    font-size: 0.63rem; color: var(--gray);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* WORKS SECTION */
+  .works {
+    background: var(--bg2); padding: 100px 80px;
+  }
+  .works-link-banner {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--bg3); border: 1px solid var(--border);
+    padding: 32px 40px; margin-bottom: 50px;
+    position: relative; overflow: hidden;
+    transition: border-color 0.3s;
+    text-decoration: none;
+  }
+  .works-link-banner:hover { border-color: var(--accent); }
+  .works-link-banner::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px; background: var(--accent);
+  }
+  .works-link-left h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem; font-weight: 800; color: var(--white); margin-bottom: 6px;
+  }
+  .works-link-left p {
+    font-size: 0.82rem; color: var(--gray); font-family: 'DM Mono', monospace;
+  }
+  .works-link-arrow {
+    font-size: 2rem; color: var(--accent);
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.05em;
+  }
+  .works-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  }
+  .work-item {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    aspect-ratio: 4/3;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    transition: border-color 0.25s, transform 0.25s;
+    cursor: none;
+  }
+  .work-item:hover { border-color: var(--accent); transform: scale(1.02); }
+  .work-item-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem; color: rgba(255,255,255,0.04);
+    position: absolute;
+  }
+  .work-item-label {
+    font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gray); font-family: 'DM Mono', monospace;
+    position: absolute; bottom: 14px; left: 16px;
+  }
+  .work-item-icon { font-size: 2rem; position: relative; z-index: 2; }
+
+  /* SECTIONS */
+  section { padding: 100px 80px; }
+  .section-header { margin-bottom: 60px; }
+  .section-tag {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); font-weight: 500; margin-bottom: 14px;
+  }
+  .section-tag::before {
+    content: '//'; font-size: 0.8rem; opacity: 0.5;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 800; color: var(--white); line-height: 1.1;
+  }
+  .section-line {
+    width: 40px; height: 2px; background: var(--accent); margin-top: 20px;
+  }
+
+  /* ABOUT */
+  .about { background: var(--bg3); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .about-text p {
+    font-size: 1rem; line-height: 1.85; color: rgba(245,242,238,0.65); margin-bottom: 20px;
+  }
+  .about-detail {
+    display: flex; align-items: flex-start; gap: 16px; margin-bottom: 20px;
+    padding: 16px; background: var(--bg2); border: 1px solid var(--border);
+    transition: border-color 0.2s;
+  }
+  .about-detail:hover { border-color: rgba(255,92,40,0.3); }
+  .about-detail-icon {
+    width: 36px; height: 36px; background: rgba(255,92,40,0.1);
+    border: 1px solid rgba(255,92,40,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; flex-shrink: 0;
+  }
+  .about-detail span { font-size: 0.9rem; color: var(--white); font-weight: 500; display: block; }
+  .about-detail small { font-size: 0.75rem; color: var(--gray); font-weight: 400; margin-top: 2px; display: block; font-family: 'DM Mono', monospace; }
+
+  /* CERTS SECTION */
+  .certs { background: var(--bg); }
+  .certs-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .cert-badge-progress {
+    display: inline-block; margin-top: 14px;
+    padding: 4px 10px; background: rgba(255,92,40,0.1);
+    border: 1px solid rgba(255,92,40,0.35);
+    font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent); font-family: 'DM Mono', monospace;
+  }
+  .cert-card {
+    background: var(--card); border: 1px solid var(--border);
+    padding: 28px; position: relative;
+    transition: border-color 0.25s, transform 0.25s;
+    overflow: hidden;
+  }
+  .cert-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .cert-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .cert-card:hover::after { transform: scaleX(1); }
+  .cert-lang {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem; color: rgba(255,255,255,0.05);
+    position: absolute; right: 20px; top: 10px; letter-spacing: 0.05em;
+  }
+  .cert-icon { font-size: 1.8rem; margin-bottom: 14px; }
+  .cert-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem; font-weight: 700; color: var(--white); margin-bottom: 6px;
+  }
+  .cert-card p { font-size: 0.78rem; color: var(--gray); font-family: 'DM Mono', monospace; }
+  .cert-badge {
+    display: inline-block; margin-top: 14px;
+    padding: 4px 10px; background: rgba(255,184,0,0.1);
+    border: 1px solid rgba(255,184,0,0.3);
+    font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent2); font-family: 'DM Mono', monospace;
+  }
+
+  /* SKILLS */
+  .skills { background: var(--bg2); }
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .skill-card {
+    background: var(--card); border: 1px solid var(--border);
+    padding: 28px; position: relative;
+    transition: transform 0.25s, border-color 0.25s;
+  }
+  .skill-card:hover { transform: translateY(-4px); border-color: rgba(255,92,40,0.3); }
+  .skill-card-icon { font-size: 1.4rem; margin-bottom: 14px; }
+  .skill-card h3 { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700; color: var(--white); margin-bottom: 14px; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 0.68rem; letter-spacing: 0.06em;
+    padding: 4px 10px; border: 1px solid var(--border);
+    color: var(--gray); font-weight: 500;
+    font-family: 'DM Mono', monospace;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .tag:hover { border-color: var(--accent); color: var(--accent); }
+  .skill-bar-wrap { margin-top: 16px; }
+  .skill-bar-label { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--gray); margin-bottom: 6px; font-family: 'DM Mono', monospace; }
+  .skill-bar { height: 2px; background: rgba(255,255,255,0.06); }
+  .skill-bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); animation: growBar 1.2s ease both; }
+
+  /* EXPERIENCE */
+  .experience { background: var(--bg3); }
+  .timeline { position: relative; padding-left: 32px; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 1px; background: var(--border); }
+  .timeline-item { position: relative; margin-bottom: 52px; }
+  .timeline-item::before {
+    content: ''; position: absolute; left: -38px; top: 6px;
+    width: 10px; height: 10px; background: var(--accent);
+    border: 2px solid var(--bg3); box-shadow: 0 0 0 2px var(--accent);
+  }
+  .timeline-date { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 8px; font-family: 'DM Mono', monospace; }
+  .timeline-role { font-family: 'Syne', sans-serif; font-size: 1.2rem; color: var(--white); font-weight: 700; margin-bottom: 4px; }
+  .timeline-org { font-size: 0.82rem; color: var(--gray); margin-bottom: 14px; font-weight: 500; font-family: 'DM Mono', monospace; }
+  .timeline-desc { font-size: 0.88rem; color: rgba(245,242,238,0.55); line-height: 1.75; }
+  .timeline-desc li { margin-bottom: 6px; padding-left: 16px; position: relative; list-style: none; }
+  .timeline-desc li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 0.75rem; }
+
+  /* LEADERSHIP */
+  .leadership { background: var(--bg); }
+  .leadership-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .lead-card {
+    border: 1px solid var(--border);
+    padding: 32px; position: relative;
+    background: var(--card);
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .lead-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .lead-num { font-family: 'Bebas Neue', sans-serif; font-size: 3rem; color: rgba(255,92,40,0.12); margin-bottom: 8px; }
+  .lead-card h3 { font-size: 0.92rem; color: var(--white); font-weight: 600; margin-bottom: 8px; line-height: 1.4; font-family: 'Syne', sans-serif; }
+  .lead-card p { font-size: 0.8rem; color: var(--gray); line-height: 1.6; font-family: 'DM Mono', monospace; }
+
+  /* ACHIEVEMENTS */
+  .achievements { background: var(--bg2); }
+  .ach-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .ach-card {
+    background: var(--card); border: 1px solid var(--border);
+    padding: 28px; display: flex; align-items: flex-start; gap: 16px;
+    transition: transform 0.25s, border-color 0.25s;
+  }
+  .ach-card:hover { transform: translateY(-3px); border-color: rgba(255,92,40,0.3); }
+  .ach-icon { font-size: 1.3rem; flex-shrink: 0; width: 42px; height: 42px; background: rgba(255,92,40,0.08); border: 1px solid rgba(255,92,40,0.2); display: flex; align-items: center; justify-content: center; }
+  .ach-card h4 { font-size: 0.9rem; font-weight: 600; color: var(--white); margin-bottom: 6px; font-family: 'Syne', sans-serif; }
+  .ach-card p { font-size: 0.78rem; color: var(--gray); line-height: 1.5; font-family: 'DM Mono', monospace; }
+
+  /* CONTACT */
+  .contact { background: var(--bg3); text-align: center; }
+  .contact-sub { font-size: 1rem; color: rgba(245,242,238,0.55); margin: 20px auto 48px; max-width: 480px; line-height: 1.75; }
+  .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 620px; margin: 0 auto; }
+  .contact-item {
+    border: 1px solid var(--border); padding: 24px 16px; text-align: center;
+    transition: border-color 0.2s, background 0.2s;
+    background: var(--card);
+  }
+  .contact-item:hover { border-color: var(--accent); background: rgba(255,92,40,0.04); }
+  .contact-item-icon { font-size: 1.2rem; margin-bottom: 10px; }
+  .contact-item a { color: rgba(245,242,238,0.7); text-decoration: none; font-size: 0.78rem; word-break: break-all; font-family: 'DM Mono', monospace; }
+  .contact-item a:hover { color: var(--accent); }
+  .contact-item-label { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; font-family: 'DM Mono', monospace; }
+
+  /* FOOTER */
+  footer {
+    background: #050505; color: rgba(245,242,238,0.25);
+    text-align: center; padding: 28px;
+    font-size: 0.75rem; letter-spacing: 0.08em;
+    border-top: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+  }
+  footer span { color: var(--accent); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes growBar {
+    from { width: 0; }
+    to   { width: var(--w); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  .hero-text { animation: fadeUp 0.9s ease both; }
+
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; }
+    .hero-visual { display: none; }
+    section, .works { padding: 70px 24px; }
+    .about-grid, .skills-grid, .leadership-grid, .ach-grid, .contact-grid, .works-grid { grid-template-columns: 1fr; }
+    .certs-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#home">
+    <!-- Redesigned DA Logo -->
+    <div class="logo-mark">
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- D letterform -->
+        <path d="M4 8 L4 32 L16 32 C22 32 28 27 28 20 C28 13 22 8 16 8 Z" fill="none" stroke="#FF5C28" stroke-width="2.5"/>
+        <!-- A letterform - overlapping -->
+        <path d="M18 32 L26 8 L34 32" stroke="#F5F2EE" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+        <path d="M21 23 L31 23" stroke="#F5F2EE" stroke-width="2"/>
+        <!-- Accent dot -->
+        <circle cx="36" cy="8" r="2.5" fill="#FFB800"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      Dhiwagar
+      <small>UI/UX Designer</small>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#works">Works</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#certs">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <div class="hero-badge"><span></span> Available for Internships</div>
+    <h1 class="hero-name">Dhiwagar<br><span class="highlight">A.</span></h1>
+    <p class="hero-title">B.Tech · AI & Data Science · PSNA College</p>
+
+    <!-- 80+ DESIGNS HIGHLIGHT -->
+    <div class="designs-highlight">
+      <div class="designs-num">80+</div>
+      <div class="designs-text">
+        <strong>Designs Completed</strong>
+        <small>Posters · UI Screens · Brand Creatives · Event Graphics</small>
+      </div>
+    </div>
+
+    <p class="hero-bio">Design thinker blending AI & human-centered design. Passionate about crafting intuitive interfaces that are as meaningful as they are beautiful — with over 80 visual works to prove it.</p>
+    <div class="hero-cta">
+      <a href="https://drive.google.com/drive/folders/1MwBA1S0YCK6A0wnI7yabozlJMyRdOwsT?usp=sharing" target="_blank" class="btn-primary">View My Works →</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+  </div>
+
+  <!-- PROFILE CARD with Man Avatar -->
+  <div class="hero-visual">
+    <div class="profile-card">
+      <div class="profile-photo-wrap">
+        <!-- Male Avatar SVG Illustration -->
+        <svg class="man-avatar" viewBox="0 0 220 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Shadow/base -->
+          <ellipse cx="110" cy="275" rx="55" ry="8" fill="rgba(0,0,0,0.4)"/>
+
+          <!-- Body / Shirt — designer tshirt -->
+          <path d="M55 185 C55 165 65 158 80 155 L110 165 L140 155 C155 158 165 165 165 185 L168 280 L52 280 Z" fill="#1a1a1a"/>
+          <!-- Shirt collar -->
+          <path d="M95 155 L110 175 L125 155" fill="none" stroke="#2a2a2a" stroke-width="1.5"/>
+          <!-- Shirt accent stripe (designer look) -->
+          <path d="M55 195 L168 195" stroke="rgba(255,92,40,0.4)" stroke-width="1"/>
+          <!-- Small logo on shirt -->
+          <text x="100" y="215" font-size="8" fill="rgba(255,92,40,0.6)" font-family="monospace" text-anchor="middle">UI/UX</text>
+
+          <!-- Arms -->
+          <path d="M55 185 C40 190 35 210 38 230 C39 238 44 242 48 238 C52 234 55 215 60 205 Z" fill="#c8956e"/>
+          <path d="M165 185 C180 190 185 210 182 230 C181 238 176 242 172 238 C168 234 165 215 160 205 Z" fill="#c8956e"/>
+
+          <!-- Neck -->
+          <rect x="101" y="138" width="18" height="22" rx="6" fill="#c8956e"/>
+
+          <!-- Head -->
+          <ellipse cx="110" cy="118" rx="34" ry="38" fill="#d4a574"/>
+
+          <!-- Jawline / face shape -->
+          <path d="M80 122 C80 148 90 158 110 160 C130 158 140 148 140 122" fill="#c8956e"/>
+
+          <!-- Hair — stylish short hair -->
+          <path d="M76 108 C76 82 88 72 110 70 C132 72 144 82 144 108 C144 96 138 80 126 74 C118 70 102 70 94 74 C82 80 76 96 76 108 Z" fill="#1a0f0a"/>
+          <!-- Hair side part detail -->
+          <path d="M110 70 C108 78 107 90 108 102" stroke="#2a1810" stroke-width="1.5"/>
+
+          <!-- Ears -->
+          <ellipse cx="76" cy="120" rx="6" ry="8" fill="#c8956e"/>
+          <ellipse cx="144" cy="120" rx="6" ry="8" fill="#c8956e"/>
+
+          <!-- Eyes -->
+          <ellipse cx="98" cy="118" rx="7" ry="6" fill="white"/>
+          <ellipse cx="122" cy="118" rx="7" ry="6" fill="white"/>
+          <circle cx="100" cy="119" r="4" fill="#1a0f0a"/>
+          <circle cx="124" cy="119" r="4" fill="#1a0f0a"/>
+          <circle cx="101.5" cy="117.5" r="1.5" fill="white"/>
+          <circle cx="125.5" cy="117.5" r="1.5" fill="white"/>
+
+          <!-- Eyebrows — confident expression -->
+          <path d="M91 110 C94 107 103 106 107 109" stroke="#1a0f0a" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M113 109 C117 106 126 107 129 110" stroke="#1a0f0a" stroke-width="2.2" stroke-linecap="round"/>
+
+          <!-- Nose -->
+          <path d="M108 122 C106 128 107 132 110 133 C113 132 114 128 112 122" fill="none" stroke="#a87850" stroke-width="1.2"/>
+
+          <!-- Smile — confident -->
+          <path d="M102 142 C106 147 114 147 118 142" stroke="#a87850" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+
+          <!-- Laptop in hands — designer at work -->
+          <rect x="62" y="235" width="96" height="60" rx="4" fill="#222" stroke="rgba(255,92,40,0.4)" stroke-width="1"/>
+          <rect x="66" y="239" width="88" height="48" rx="2" fill="#0a0a0a"/>
+          <!-- Screen glow -->
+          <rect x="68" y="241" width="84" height="44" rx="1" fill="rgba(255,92,40,0.05)"/>
+          <!-- Figma-like interface on screen -->
+          <rect x="70" y="244" width="12" height="12" rx="1" fill="#1e1e1e" stroke="rgba(255,92,40,0.3)" stroke-width="0.5"/>
+          <rect x="84" y="244" width="66" height="3" rx="1" fill="rgba(255,92,40,0.3)"/>
+          <rect x="84" y="249" width="45" height="2" rx="1" fill="rgba(255,255,255,0.1)"/>
+          <rect x="84" y="253" width="55" height="2" rx="1" fill="rgba(255,255,255,0.07)"/>
+          <rect x="70" y="258" width="80" height="25" rx="1" fill="#161616"/>
+          <!-- Design canvas on screen -->
+          <rect x="74" y="261" width="32" height="20" rx="1" fill="rgba(255,92,40,0.15)" stroke="rgba(255,92,40,0.5)" stroke-width="0.5"/>
+          <rect x="78" y="264" width="20" height="10" rx="8" fill="rgba(255,92,40,0.3)"/>
+          <rect x="110" y="261" width="36" height="9" rx="1" fill="rgba(255,184,0,0.12)" stroke="rgba(255,184,0,0.3)" stroke-width="0.5"/>
+          <rect x="110" y="272" width="36" height="9" rx="1" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
+        </svg>
+      </div>
+      <div class="profile-info">
+        <div class="profile-name">Dhiwagar A.</div>
+        <div class="profile-role">UI/UX Designer · AI & DS</div>
+        <div class="profile-stats">
+          <div class="pstat">
+            <div class="pstat-num">80+</div>
+            <div class="pstat-label">Designs</div>
+          </div>
+          <div class="pstat">
+            <div class="pstat-num">3</div>
+            <div class="pstat-label">Hackathons</div>
+          </div>
+          <div class="pstat">
+            <div class="pstat-num">3</div>
+            <div class="pstat-label">Certifications</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKS -->
+<section class="works" id="works">
+  <div class="section-header reveal">
+    <div class="section-tag">Portfolio</div>
+    <h2 class="section-title">My Works</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <a class="works-link-banner reveal" href="https://drive.google.com/drive/folders/1MwBA1S0YCK6A0wnI7yabozlJMyRdOwsT?usp=sharing" target="_blank">
+    <div class="works-link-left">
+      <h3>📁 View Complete Portfolio on Google Drive</h3>
+      <p>80+ designs including posters, UI screens, event creatives &amp; brand identity work</p>
+    </div>
+    <div class="works-link-arrow">VIEW ALL →</div>
+  </a>
+
+  <div class="works-grid">
+    <div class="work-item reveal">
+      <div class="work-item-num">01</div>
+      <div class="work-item-icon">🎨</div>
+      <div class="work-item-label">Event Posters</div>
+    </div>
+    <div class="work-item reveal">
+      <div class="work-item-num">02</div>
+      <div class="work-item-icon">📱</div>
+      <div class="work-item-label">UI Screens</div>
+    </div>
+    <div class="work-item reveal">
+      <div class="work-item-num">03</div>
+      <div class="work-item-icon">🏷️</div>
+      <div class="work-item-label">Brand Identity</div>
+    </div>
+    <div class="work-item reveal">
+      <div class="work-item-num">04</div>
+      <div class="work-item-icon">✏️</div>
+      <div class="work-item-label">Typography</div>
+    </div>
+    <div class="work-item reveal">
+      <div class="work-item-num">05</div>
+      <div class="work-item-icon">📐</div>
+      <div class="work-item-label">Wireframes</div>
+    </div>
+    <div class="work-item reveal">
+      <div class="work-item-num">06</div>
+      <div class="work-item-icon">🌐</div>
+      <div class="work-item-label">Web Design</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-header reveal">
+    <div class="section-tag">Who I Am</div>
+    <h2 class="section-title">Designing with Purpose &amp; Precision</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I am a 3rd-year B.Tech student specialising in Artificial Intelligence and Data Science at PSNA College, Dindigul. My passion lies at the intersection of technology and design — building experiences that feel effortless for users while solving real-world problems.</p>
+      <p>Through hackathons, leadership roles, and hands-on graphic design work, I have completed <strong style="color:var(--accent)">80+ designs</strong> spanning UI screens, event posters, brand creatives, and more — all anchored by a strong technical foundation in AI and certified skills in programming.</p>
+    </div>
+    <div class="reveal">
+      <div class="about-detail">
+        <div class="about-detail-icon">🎓</div>
+        <div>
+          <span>PSNA College of Engineering</span>
+          <small>B.Tech — Artificial Intelligence &amp; Data Science</small>
+        </div>
+      </div>
+      <div class="about-detail">
+        <div class="about-detail-icon">📍</div>
+        <div>
+          <span>Dindigul, Tamil Nadu</span>
+          <small>Open to remote &amp; on-site opportunities</small>
+        </div>
+      </div>
+      <div class="about-detail">
+        <div class="about-detail-icon">📧</div>
+        <div>
+          <span>dhiwagar0605@gmail.com</span>
+          <small>Available for internship inquiries</small>
+        </div>
+      </div>
+      <div class="about-detail">
+        <div class="about-detail-icon">📞</div>
+        <div>
+          <span>+91 9894187680</span>
+          <small>Weekdays 9 AM – 6 PM IST</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="certs" id="certs">
+  <div class="section-header reveal">
+    <div class="section-tag">Certifications</div>
+    <h2 class="section-title">Certified Skills</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="certs-grid">
+    <div class="cert-card reveal">
+      <div class="cert-lang">C</div>
+      <div class="cert-icon">⚙️</div>
+      <h3>C Programming</h3>
+      <p>Core programming fundamentals, memory management, and structured programming principles.</p>
+      <div class="cert-badge">✓ Certified</div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-lang">PY</div>
+      <div class="cert-icon">🐍</div>
+      <h3>Python</h3>
+      <p>Python programming for data science, automation, and AI/ML integration workflows.</p>
+      <div class="cert-badge">✓ Certified</div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-lang">J</div>
+      <div class="cert-icon">☕</div>
+      <h3>Java</h3>
+      <p>Object-oriented programming with Java, including class design, inheritance, and application development.</p>
+      <div class="cert-badge">✓ Certified</div>
+    </div>
+    <div class="cert-card reveal" style="border-color: rgba(255,92,40,0.25);">
+      <div class="cert-lang">UX</div>
+      <div class="cert-icon">🖌️</div>
+      <h3>UI/UX Design</h3>
+      <p>User-centred design methodologies, interaction design, accessibility standards, and usability testing.</p>
+      <div class="cert-badge-progress">⏳ In Progress</div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="section-header reveal">
+    <div class="section-tag">Capabilities</div>
+    <h2 class="section-title">Tools &amp; Technical Skills</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">🎨</div>
+      <h3>UI Design Tools</h3>
+      <div class="skill-tags">
+        <span class="tag">Figma</span>
+        <span class="tag">Adobe XD</span>
+        <span class="tag">Affinity Designer</span>
+      </div>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-label"><span>Figma</span><span>85%</span></div>
+        <div class="skill-bar"><div class="skill-bar-fill" style="--w:85%; width:85%"></div></div>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">✏️</div>
+      <h3>Graphic Design</h3>
+      <div class="skill-tags">
+        <span class="tag">Adobe Photoshop</span>
+        <span class="tag">Adobe Illustrator</span>
+        <span class="tag">Canva</span>
+      </div>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-label"><span>Photoshop</span><span>80%</span></div>
+        <div class="skill-bar"><div class="skill-bar-fill" style="--w:80%; width:80%"></div></div>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">📐</div>
+      <h3>Wireframing & Prototyping</h3>
+      <div class="skill-tags">
+        <span class="tag">Balsamiq</span>
+        <span class="tag">Figma Prototyping</span>
+        <span class="tag">User Flows</span>
+      </div>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-label"><span>Balsamiq</span><span>78%</span></div>
+        <div class="skill-bar"><div class="skill-bar-fill" style="--w:78%; width:78%"></div></div>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">🧠</div>
+      <h3>Design Thinking</h3>
+      <div class="skill-tags">
+        <span class="tag">User Research</span>
+        <span class="tag">Empathy Mapping</span>
+        <span class="tag">Ideation</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">💡</div>
+      <h3>Branding & Visual Identity</h3>
+      <div class="skill-tags">
+        <span class="tag">Brand Design</span>
+        <span class="tag">Poster Design</span>
+        <span class="tag">Event Creatives</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">🤖</div>
+      <h3>AI & Technology</h3>
+      <div class="skill-tags">
+        <span class="tag">Artificial Intelligence</span>
+        <span class="tag">Data Science</span>
+        <span class="tag">C · Python · Java</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="section-header reveal">
+    <div class="section-tag">Work Experience</div>
+    <h2 class="section-title">Professional Journey</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <div class="timeline-date">2024 — Present</div>
+      <div class="timeline-role">Graphic Designer</div>
+      <div class="timeline-org">Department Symposium — PSNA College</div>
+      <ul class="timeline-desc">
+        <li>Designed posters, banners, and event creatives for the annual department symposium</li>
+        <li>Contributed to the branding and visual identity of the event, ensuring a cohesive look across all touchpoints</li>
+        <li>Collaborated with the events team to translate concepts into compelling visual communications</li>
+      </ul>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-date">In Progress</div>
+      <div class="timeline-role">UI/UX Design Certification</div>
+      <div class="timeline-org">Professional Development</div>
+      <ul class="timeline-desc">
+        <li>Pursuing a formal certification in UI/UX Design to deepen expertise in user-centred design methodologies</li>
+        <li>Studying interaction design, accessibility standards, and usability testing principles</li>
+      </ul>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-date">Completed</div>
+      <div class="timeline-role">Programming Certifications</div>
+      <div class="timeline-org">C · Python · Java</div>
+      <ul class="timeline-desc">
+        <li>Completed certified courses in C, Python, and Java programming</li>
+        <li>Applied programming skills to support design workflows, data handling, and AI integration</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section class="leadership" id="leadership">
+  <div class="section-header reveal">
+    <div class="section-tag">Leadership</div>
+    <h2 class="section-title">Positions &amp; Roles</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="leadership-grid">
+    <div class="lead-card reveal">
+      <div class="lead-num">01</div>
+      <h3>President — Rotaract Club of PSNACET</h3>
+      <p>Led the club's strategic direction, community initiatives, and member engagement across all service projects.</p>
+    </div>
+    <div class="lead-card reveal">
+      <div class="lead-num">02</div>
+      <h3>Professional Development Director Designate — Rotaract District 3000</h3>
+      <p>Appointed to drive professional development programmes across clubs in Rotaract District 3000.</p>
+    </div>
+    <div class="lead-card reveal">
+      <div class="lead-num">03</div>
+      <h3>Graphic Designer — Department Symposium</h3>
+      <p>Sole visual designer responsible for end-to-end creative output for the department's flagship annual event.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section class="achievements" id="achievements">
+  <div class="section-header reveal">
+    <div class="section-tag">Achievements</div>
+    <h2 class="section-title">Hackathons &amp; Participation</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="ach-grid">
+    <div class="ach-card reveal">
+      <div class="ach-icon">🚀</div>
+      <div>
+        <h4>Smart India Hackathon 2025</h4>
+        <p>National-level innovation hackathon organised by the Government of India, focused on problem-solving through technology.</p>
+      </div>
+    </div>
+    <div class="ach-card reveal">
+      <div class="ach-icon">🏆</div>
+      <div>
+        <h4>Smart India Hackathon 2026</h4>
+        <p>Continued participation in India's largest hackathon, demonstrating consistent commitment to innovation and teamwork.</p>
+      </div>
+    </div>
+    <div class="ach-card reveal">
+      <div class="ach-icon">⚕️</div>
+      <div>
+        <h4>Vmedithon</h4>
+        <p>Participated in a healthcare-focused hackathon, applying design thinking and technology to solve medical challenges.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-header reveal">
+    <div class="section-tag">Let's Connect</div>
+    <h2 class="section-title">Open to Opportunities</h2>
+    <div class="section-line" style="margin:20px auto 0;"></div>
+  </div>
+  <p class="contact-sub reveal">I am actively seeking UI/UX design internships where I can contribute creative and technical skills while continuing to grow as a designer. Let's build something great together.</p>
+  <div class="contact-grid reveal">
+    <div class="contact-item">
+      <div class="contact-item-icon">📧</div>
+      <div class="contact-item-label">Email</div>
+      <a href="mailto:dhiwagar0605@gmail.com">dhiwagar0605@gmail.com</a>
+    </div>
+    <div class="contact-item">
+      <div class="contact-item-icon">📞</div>
+      <div class="contact-item-label">Phone</div>
+      <a href="tel:+919894187680">+91 9894187680</a>
+    </div>
+    <div class="contact-item">
+      <div class="contact-item-icon">📁</div>
+      <div class="contact-item-label">Portfolio</div>
+      <a href="https://drive.google.com/drive/folders/1MwBA1S0YCK6A0wnI7yabozlJMyRdOwsT?usp=sharing" target="_blank">View My Works</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  Crafted with care — <span>Dhiwagar A.</span> &copy; 2026 · UI/UX Designer · 80+ Designs
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+    setTimeout(() => {
+      ring.style.left = e.clientX + 'px';
+      ring.style.top = e.clientY + 'px';
+    }, 80);
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
